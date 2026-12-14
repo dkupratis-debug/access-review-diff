@@ -1,0 +1,4 @@
+principal,scope,role
+analyst-01,staging/reports,reader
+builder-01,staging/payments,maintainer
+operator-01,staging/payments,reader

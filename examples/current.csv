@@ -1,0 +1,4 @@
+principal,scope,role
+analyst-01,staging/reports,reader
+builder-01,staging/payments,owner
+triager-01,staging/support,viewer
