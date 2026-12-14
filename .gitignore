@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+reports/
+private/
+*.log
+*.pem
+*.key
+*.p12
+*.pfx
+*.sqlite*
+*.csv
+*.json
+!examples/*.csv
+!examples/report.json

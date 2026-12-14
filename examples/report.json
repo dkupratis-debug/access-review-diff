@@ -1,0 +1,28 @@
+{
+  "unapproved_privileged_grants": [
+    {
+      "principal": "builder-01",
+      "scope": "staging/payments",
+      "role": "owner"
+    }
+  ],
+  "other_unapproved_grants": [
+    {
+      "principal": "triager-01",
+      "scope": "staging/support",
+      "role": "viewer"
+    }
+  ],
+  "missing_approved_grants": [
+    {
+      "principal": "builder-01",
+      "scope": "staging/payments",
+      "role": "maintainer"
+    },
+    {
+      "principal": "operator-01",
+      "scope": "staging/payments",
+      "role": "reader"
+    }
+  ]
+}
