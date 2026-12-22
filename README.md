@@ -1,10 +1,19 @@
 # Access Review Diff
 
+[![CI](https://github.com/dkupratis-debug/access-review-diff/actions/workflows/ci.yml/badge.svg)](https://github.com/dkupratis-debug/access-review-diff/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Three grants were approved. Three are active. Who gained owner access?**
 
 This offline Python tool compares the principal, scope and role on every row. The fictional exports have the same number of grants, yet one account gained owner access and two approved grants are missing.
 
 [Sample report](examples/report.json) · [Tests](tests/) · [Security](SECURITY.md) · [Follow Dave on GitHub](https://github.com/dkupratis-debug)
+
+## Demo
+
+![Dark terminal recording of the access review CLI comparing the fictional approved and current CSV exports, printing the JSON drift report, then comparing the approved file with itself](assets/demo.gif)
+
+This recording runs `python3 -m access_review_diff` on the included fictional sample exports. The first command prints the JSON report and exits 1: builder-01 gained owner on staging/payments, triager-01 gained viewer on staging/support, and two approved grants are missing. The second command compares `examples/approved.csv` with itself, prints empty grant lists, and exits 0.
 
 ## Try the review
 
