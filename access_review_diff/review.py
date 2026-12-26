@@ -68,7 +68,7 @@ def read_grants(path: Path, label: str) -> set[Grant]:
             if count > MAX_ROWS:
                 raise ReviewInputError(f"{label} export exceeds the row limit.")
             row_number = reader.line_num
-            values = [value.strip() for value in row]
+            values = row
             if len(values) != len(FIELDS) or any(
                 not IDENTIFIER.fullmatch(value) for value in values
             ):

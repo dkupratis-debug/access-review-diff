@@ -15,10 +15,9 @@ from access_review_diff.review import (
 
 
 def _privileged_role(value: str) -> str:
-    role = value.strip()
-    if not IDENTIFIER.fullmatch(role):
+    if not IDENTIFIER.fullmatch(value):
         raise argparse.ArgumentTypeError("Use a role identifier such as owner.")
-    return role
+    return value
 
 
 def main() -> int:
