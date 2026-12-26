@@ -39,7 +39,7 @@ Review the owner grant first. Confirm the change with the resource owner before 
 
 Use UTF-8 CSV files with a header containing `principal`, `scope` and `role`. Each input is limited to 512 KiB and 4,000 rows. Duplicate grants and malformed rows fail the review. Identifiers must be 1 to 120 ASCII characters, starting with a letter or digit and continuing with letters, digits or `@._:/-`.
 
-Grant comparisons preserve case. Priority matching ignores case and defaults to `admin` and `owner`. Repeat `--privileged-role` to replace the default list.
+Identifiers are validated exactly as supplied: surrounding spaces, tabs, line breaks and non-ASCII whitespace are rejected rather than trimmed. This also applies to `--privileged-role` values. Grant comparisons preserve case. Priority matching ignores case and defaults to `admin` and `owner`. Repeat `--privileged-role` to replace the default list.
 
 The JSON report includes principal, scope and role identifiers. Use fictional data when sharing results and keep real reports private.
 
@@ -49,6 +49,6 @@ The JSON report includes principal, scope and role identifiers. Use fictional da
 python -m unittest discover -s tests -v
 ```
 
-CI exercises the CLI and the example report on Ubuntu and Windows with read-only repository permissions. Tests cover reordered inputs, scope changes, custom priority roles, duplicate rows and invalid inputs.
+CI exercises the CLI and the example report on Ubuntu and Windows with read-only repository permissions. Tests cover reordered inputs, scope changes, custom priority roles, duplicate rows and invalid inputs, including whitespace at identifier boundaries in either export.
 
 [MIT license](LICENSE) · [Project notes](https://dkupratis-debug.github.io/dave/)
